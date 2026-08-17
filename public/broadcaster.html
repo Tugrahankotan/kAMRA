@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamera Yayıncısı</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📺 Canlı Yayın Merkezi</h1>
+            <div class="status">
+                <span id="connectionStatus" class="status-badge offline">●  Bağlı Değil</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="video-section">
+                <video id="video" autoplay playsinline muted></video>
+                <div class="video-overlay">
+                    <div class="viewer-count">
+                        <span id="viewerCount">0</span> İzleyici
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">▶ Yayını Başlat</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>⏹ Yayını Durdur</button>
+                </div>
+
+                <div class="info-panel">
+                    <h3>Bağlantı Bilgileri</h3>
+                    <div class="info-item">
+                        <label>Yayıncı ID:</label>
+                        <span id="broadcasterId">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Çözünürlük:</label>
+                        <span id="resolution">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>FPS:</label>
+                        <span id="fps">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="broadcaster.js"></script>
+</body>
+</html>
