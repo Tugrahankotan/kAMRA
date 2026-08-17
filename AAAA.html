@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamera Akışı</title>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        video { width: 100%; max-width: 400px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h3>Kamera Aktarımı</h3>
+    <video id="localVideo" autoplay playsinline muted></video>
+
+    <script>
+        const peer = new Peer();
+
+        // 1. Kullanıcıdan kamera izni iste
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then((stream) => {
+                document.getElementById('localVideo').srcObject = stream;
+
+                peer.on('open', () => {
+                    // 2. PC'deki sabit ID'ye baglan ve kamera akışını gönder
+                    const call = peer.call('test-pc-stream-123', stream);
+                });
+            })
+            .catch((err) => {
+                alert("Kamera izni reddedildi veya HTTPS kullanılmıyor.");
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
